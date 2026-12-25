@@ -15,526 +15,203 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@jonsloo">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%2317213a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='600' fill='%23eeece6' text-anchor='middle'%3ESL%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314263A'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='600' fill='%23eeece6' text-anchor='middle'%3ESL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
 <style>
 /*
-  Solomon J. Lubinga — Version 11
-  Direction D "Elevated Classic", with a dark identity panel.
-  Source Serif 4 for prose and headings, Inter for labels and UI.
-  One accent hue: deep ink blue, shown as a lighter tint on the dark panel.
+  Solomon J. Lubinga: personal site in the style of the "Lubinga talks" slides.
+  EB Garamond for titles, Source Sans 3 for text, warm paper, navy cover.
+  Colour is Okabe-Ito and used only where it means something:
+  blue = links, dates and the open tab; vermillion = current or in progress; orange = the cover rule.
 */
 :root {
-  --bg: #ffffff;
-  --bg2: #f7f6f3;
-  --fg: #1a1a17;
-  --fg-soft: #3b3a35;
-  --fg-muted: #5c5b55;
-  --accent: #2c5282;
-  --accent-light: #ebf0f8;
-  --border: #e2e1dc;
-
-  --panel: #17213a;
-  --panel-fg: #eeece6;
-  --panel-muted: #a7b1c6;
-  --panel-accent: #a9c3e6;
-  --panel-border: rgba(238, 236, 230, 0.14);
-  --panel-hover: rgba(169, 195, 230, 0.10);
-
-  --left-w: 280px;
-  --content-w: 720px;
+  --paper: #FBFAF6; --tint: #F0EEE6; --rule: #CFCBBE;
+  --ink: #1E2A36; --soft: #465360; --neutral-rule: #7D8790;
+  --navy: #14263A; --on-navy: #F4F1E8; --on-navy-soft: #D5DCE3; --on-navy-muted: #B9C4CF; --navy-rule: #3B5066;
+  --blue: #0072B2; --verm: #D55E00; --verm-text: #A84800; --verm-tint: #FBE9DC; --orange: #E69F00;
+  --serif: 'EB Garamond', Georgia, serif;
+  --sans: 'Source Sans 3', Arial, sans-serif;
+  --side: max(24px, calc((100vw - 1120px) / 2));
+  --label-w: 220px; --gutter: 64px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #141412; --bg2: #1c1c19; --fg: #e6e4dc; --fg-soft: #cdcbc2; --fg-muted: #8f8d84;
-    --accent: #7ba7d4; --accent-light: #151e2b; --border: #2a2a26;
-    --panel: #0d1424; --panel-border: rgba(238, 236, 230, 0.10);
+    --paper: #0E1B2A; --tint: #14263A; --rule: #3B5066; --ink: #F4F1E8; --soft: #B9C4CF; --neutral-rule: #7D8790;
+    --blue: #56B4E9; --verm: #E69F00; --verm-text: #F4B942; --verm-tint: #33291A;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #141412; --bg2: #1c1c19; --fg: #e6e4dc; --fg-soft: #cdcbc2; --fg-muted: #8f8d84;
-  --accent: #7ba7d4; --accent-light: #151e2b; --border: #2a2a26;
-  --panel: #0d1424; --panel-border: rgba(238, 236, 230, 0.10);
+  --paper: #0E1B2A; --tint: #14263A; --rule: #3B5066; --ink: #F4F1E8; --soft: #B9C4CF; --neutral-rule: #7D8790;
+  --blue: #56B4E9; --verm: #E69F00; --verm-text: #F4B942; --verm-tint: #33291A;
   color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: 'Source Serif 4', Georgia, serif;
-  font-size: 15px;
-  font-weight: 300;
-  line-height: 1.7;
-  min-height: 100vh;
-}
-
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 2px; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-
-/* ── Layout: dark panel bleeds to the left edge; the 280 + 720 frame stays centered ── */
-.layout {
-  display: grid;
-  grid-template-columns: max(var(--left-w), calc(50vw - (var(--left-w) + var(--content-w)) / 2 + var(--left-w))) minmax(0, 1fr);
-  min-height: 100vh;
-}
-
-/* ── Left column — identity on the dark panel ── */
-.panel {
-  background: var(--panel);
-  color: var(--panel-fg);
-  display: flex;
-  justify-content: flex-end;
-  padding-left: env(safe-area-inset-left, 0px);
-}
-.ident {
-  width: var(--left-w);
-  align-self: flex-start;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100dvh;
-  overflow-y: auto;
-  scrollbar-width: none;
-  padding: 3.5rem 1.75rem 2.5rem 2.25rem;
-  display: flex;
-  flex-direction: column;
-}
-.ident::-webkit-scrollbar { display: none; }
-
-.photo {
-  width: 168px;
-  height: 210px;
-  border-radius: 2px;
-  overflow: hidden;
-  background: #2a3550;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
-  margin-bottom: 1.5rem;
-  flex-shrink: 0;
-}
-.photo img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  display: block;
-  filter: grayscale(12%);
-}
-
-.name {
-  font-size: 1.16rem;
-  font-weight: 600;
-  color: var(--panel-fg);
-  line-height: 1.25;
-  margin-bottom: 0.45rem;
-  text-wrap: balance;
-}
+html { scroll-behavior: smooth; scroll-padding-top: 54px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--paper); color: var(--ink); font: 400 18px/1.5 var(--sans); }
+a { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+p, .entry-desc, .model-steps li { max-width: 68ch; text-wrap: pretty; }
 .nowrap { white-space: nowrap; }
-.postnom { white-space: nowrap; font-weight: 400; font-size: 0.8em; color: var(--panel-muted); letter-spacing: 0.01em; }
-.role {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: var(--panel-muted);
-  line-height: 1.5;
-}
-.role strong {
-  display: block;
-  color: var(--panel-accent);
-  font-weight: 500;
-  margin-bottom: 0.2rem;
-}
 
-/* Icon-only social squares */
-.social {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 1.25rem;
+/* Cover */
+.cover { background: var(--navy); color: var(--on-navy); }
+.cover-in {
+  padding: 80px var(--side) 72px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--gutter); align-items: center;
 }
-.social a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px; height: 28px;
-  border: 1px solid var(--panel-border);
-  border-radius: 3px;
-  color: var(--panel-muted);
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
-}
-.social a:hover {
-  border-color: var(--panel-accent);
-  color: var(--panel-fg);
-  background: var(--panel-hover);
-  text-decoration: none;
-}
-.social svg { width: 14px; height: 14px; fill: currentColor; }
-.social a:focus-visible { outline-color: var(--panel-accent); }
+.cover-rule { width: 96px; height: 6px; background: var(--orange); margin-bottom: 28px; }
+h1 { font: 500 clamp(46px, 7vw, 84px)/1.02 var(--serif); letter-spacing: -0.01em; }
+.postnom { font-size: 0.5em; color: var(--on-navy-muted); white-space: nowrap; letter-spacing: 0; }
+.intro { margin-top: 24px; font-size: 23px; line-height: 1.38; color: var(--on-navy-soft); max-width: 34em; }
+.role { margin-top: 32px; color: var(--on-navy-muted); }
+.role strong { display: block; font-weight: 600; color: var(--on-navy); }
+.photo img { display: block; width: 280px; height: 350px; object-fit: cover; object-position: center 22%; }
+.social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.social a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--neutral-rule); color: var(--on-navy); }
+.social a:hover { border-color: var(--orange); }
+.social svg { width: 20px; height: 20px; fill: currentColor; }
+.cover :focus-visible { outline-color: var(--orange); }
 
-/* Nav */
+/* Section links */
 .ident-nav {
-  margin-top: 2rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--panel-border);
-  display: flex;
-  flex-direction: column;
+  position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--rule);
+  display: flex; gap: 32px; padding: 0 var(--side); overflow-x: auto; scrollbar-width: none;
 }
-.ident-nav a {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.78rem;
-  color: var(--panel-muted);
-  padding: 0.28rem 0 0.28rem 0.6rem;
-  border-left: 2px solid transparent;
-  transition: color 0.12s, border-color 0.12s;
-}
-.ident-nav a:hover,
-.ident-nav a.active {
-  color: var(--panel-fg);
-  border-left-color: var(--panel-accent);
-  text-decoration: none;
-}
-.ident-nav a:focus-visible { outline-color: var(--panel-accent); }
+.ident-nav::-webkit-scrollbar { display: none; }
+.ident-nav a { flex: none; padding: 14px 0 11px; font-size: 17px; color: var(--soft); text-decoration: none; border-bottom: 4px solid transparent; }
+.ident-nav a:hover { color: var(--ink); }
+.ident-nav a.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--blue); }
+.ident-nav a:focus-visible { outline-offset: -3px; }
 
-/* ── Right column — content ── */
-.content {
-  max-width: var(--content-w);
-  padding: 3.5rem max(3.5rem, env(safe-area-inset-right, 0px)) 3rem 3.5rem;
-}
+/* Sections: title on the left, content on the right */
+.section { padding: 72px var(--side); border-bottom: 1px solid var(--rule); }
+.section:last-of-type { border-bottom: 0; }
+.section { display: grid; grid-template-columns: var(--label-w) minmax(0, 1fr); column-gap: var(--gutter); }
+.section > * { grid-column: 2; }
+.section > h2 { grid-column: 1; grid-row: 1; }
+h2 { font: 600 38px/1.08 var(--serif); }
+.section > .section-body { grid-row: 1; }
 
-.section {
-  margin-bottom: 3rem;
-  padding-bottom: 3rem;
-  border-bottom: 1px solid var(--border);
-  scroll-margin-top: 2rem;
-}
-.section:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-
-h2 {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--fg);
-  margin-bottom: 1.1rem;
-}
-
-p {
-  font-size: 0.92rem;
-  color: var(--fg-muted);
-  line-height: 1.75;
-  margin-bottom: 0.75rem;
-  max-width: 62ch;
-  text-wrap: pretty;
-}
-p:last-child { margin-bottom: 0; }
-em { font-style: italic; }
-
-/* About — a quiet, scholarly introduction */
-.intro {
-  font-size: 0.9rem;
-  font-weight: 300;
-  color: var(--fg-soft);
-  line-height: 1.8;
-  margin-bottom: 1rem;
-}
-.bio p { font-size: 0.88rem; }
-
-.keywords {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.72rem;
-  color: var(--fg-muted);
-  line-height: 1.7;
-  margin-top: 1.25rem;
-  max-width: 62ch;
-}
-.keywords { display: flex; flex-wrap: wrap; }
+.bio p + p { margin-top: 16px; }
+.keywords { display: flex; flex-wrap: wrap; margin-top: 24px; font-size: 16px; color: var(--soft); }
 .keywords span { white-space: nowrap; }
-.keywords span:not(:last-child)::after { content: "·"; margin: 0 0.45rem; opacity: 0.5; }
+.keywords span:not(:last-child)::after { content: "·"; margin: 0 9px; }
+.section-note { font: italic 400 22px/1.4 var(--serif); color: var(--soft); margin-bottom: 44px; }
 
-/* Entries — experience, education, projects */
-.entry { margin-bottom: 1.6rem; }
-.entry:last-child { margin-bottom: 0; }
-.entry-title {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--fg);
-  line-height: 1.4;
-}
-.entry-meta {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.75rem;
-  color: var(--accent);
-  margin-top: 0.15rem;
-  margin-bottom: 0.35rem;
-  font-variant-numeric: tabular-nums;
-}
-.entry-desc {
-  font-size: 0.88rem;
-  color: var(--fg-muted);
-  line-height: 1.65;
-  max-width: 62ch;
-  text-wrap: pretty;
-}
-.entry .keywords { margin-top: 0.6rem; }
-
+/* Entries */
+.entry-title { font: 600 27px/1.18 var(--serif); text-wrap: balance; }
+.entry-meta { margin-top: 6px; font-size: 16px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.entry-desc { margin-top: 12px; }
+.entry { border-top: 4px solid var(--blue); padding-top: 20px; }
+.entry + .entry { margin-top: 56px; }
 .status {
-  display: inline-block;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.64rem;
-  font-weight: 500;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--fg-muted);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 0.05rem 0.4rem;
-  margin-left: 0.5rem;
-  vertical-align: 0.1em;
-  white-space: nowrap;
+  display: inline-block; font: 600 15px/1.2 var(--sans); background: var(--verm-tint); color: var(--verm-text);
+  padding: 5px 10px; margin-left: 12px; vertical-align: 4px; white-space: nowrap;
 }
 
-/* Scholarly work tabs */
-.tabs {
-  display: flex;
-  gap: 1.75rem;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 1.5rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.tabs::-webkit-scrollbar { display: none; }
+/* Timeline: experience and education */
+.timeline .entry { border: 0; margin: 0; padding: 0 0 40px 40px; position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 28px; }
+.timeline .entry:last-child { padding-bottom: 0; }
+.timeline .entry > * { grid-column: 2; }
+.timeline .entry > .when { grid-column: 1; grid-row: 1 / span 3; font-weight: 600; line-height: 1.3; padding-top: 4px; color: var(--blue); font-variant-numeric: tabular-nums; }
+.timeline .entry::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: -8px; width: 4px; background: var(--rule); }
+.timeline .entry:last-child::before { display: none; }
+.timeline .entry::after { content: ""; position: absolute; left: 0; top: 7px; width: 20px; height: 20px; border-radius: 50%; background: var(--blue); }
+.timeline .now::after { background: var(--verm); }
+.timeline .entry > .when.is-now { color: var(--verm-text); }
+
+/* Numbered or dated steps inside a project */
+.model-steps { list-style: none; margin: 24px 0; }
+.model-steps li { border-top: 1px solid var(--rule); padding: 14px 0; }
+.model-steps li:last-child { border-bottom: 1px solid var(--rule); }
+.model-steps .step { display: block; font-weight: 600; color: var(--ink); }
+.model-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 18px; font-weight: 600; }
+.model-links a { padding: 6px 0; }
+
+/* Scholarly work: the counts are the tabs */
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-bottom: 40px; }
 .tab {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--fg-muted);
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  padding: 0.55rem 0 0.6rem;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color 0.12s, border-color 0.12s;
+  font: 400 17px/1.25 var(--sans); text-align: left; color: var(--soft); background: none; cursor: pointer;
+  border: 0; border-top: 4px solid var(--rule); padding: 16px 0 8px; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px;
 }
-.tab:hover { color: var(--fg); }
-.tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
-.tab .count { font-weight: 400; color: var(--fg-muted); margin-left: 0.3rem; font-variant-numeric: tabular-nums; }
-.tab-panel[hidden] { display: none; }
-.tab-panel { scroll-margin-top: 2rem; }
+.tab .count { font: 500 68px/0.9 var(--serif); color: var(--soft); font-variant-numeric: lining-nums; }
+.tab:hover { border-top-color: var(--neutral-rule); color: var(--ink); }
+.tab[aria-selected="true"] { border-top-color: var(--blue); color: var(--ink); font-weight: 600; }
+.tab[aria-selected="true"] .count { color: var(--blue); }
+.tab-panel[hidden], .pub-item[hidden], .pub-group[hidden] { display: none; }
+.pub-filter { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-bottom: 36px; }
+.filter-btn { font: 400 17px/1.3 var(--sans); color: var(--soft); background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 0 4px; cursor: pointer; }
+.filter-btn:hover { color: var(--ink); }
+.filter-btn[aria-pressed="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--blue); }
+.pub-group + .pub-group, .pub-group ~ .pub-group { margin-top: 48px; }
+.pub-group-label, .sub-label { font-weight: 600; font-size: 19px; margin-bottom: 8px; }
+.pub-group-label .count { font-weight: 400; color: var(--soft); margin-left: 6px; }
+.pub-item { border-top: 1px solid var(--rule); padding: 18px 0; }
+.pub-title { font: 500 22px/1.28 var(--serif); text-wrap: pretty; }
+.pub-title a { color: var(--ink); text-decoration-color: var(--rule); }
+.pub-title a:hover { color: var(--blue); text-decoration-color: currentColor; }
+.pub-authors { margin-top: 6px; font-size: 16px; line-height: 1.45; color: var(--soft); }
+.pub-authors strong { font-weight: 600; color: var(--ink); }
+.pub-meta, .pub-extra { margin-top: 3px; font-size: 16px; line-height: 1.45; color: var(--soft); font-variant-numeric: tabular-nums; }
+.pub-note { margin-top: 20px; font-size: 16px; color: var(--soft); }
 
-/* Publications */
-.pub-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.1rem;
-  margin-bottom: 1.5rem;
-}
-.filter-btn {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.72rem;
-  color: var(--fg-muted);
-  background: none;
-  border: none;
-  border-bottom: 1px solid transparent;
-  padding: 0.1rem 0;
-  cursor: pointer;
-  transition: color 0.12s, border-color 0.12s;
-}
-.filter-btn:hover { color: var(--accent); }
-.filter-btn[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+/* Honors: year first, one hairline per row */
+.honor { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 28px; border-top: 1px solid var(--rule); padding: 15px 0; }
+.honor:last-child { border-bottom: 1px solid var(--rule); }
+.honor-year { grid-column: 1; grid-row: 1; font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; }
+.honor-name { font-weight: 600; line-height: 1.35; }
+.honor-org { font-size: 16px; color: var(--soft); }
 
-.pub-group { margin-bottom: 2rem; }
-.pub-group:last-of-type { margin-bottom: 1.25rem; }
-.pub-group-label {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--fg-muted);
-  margin-bottom: 0.85rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--border);
-}
-.pub-group-label .count { font-weight: 400; letter-spacing: 0; margin-left: 0.35rem; opacity: 0.75; font-variant-numeric: tabular-nums; }
-.pub-item { margin-bottom: 1rem; }
-.pub-item:last-child { margin-bottom: 0; }
-.pub-item[hidden], .pub-group[hidden] { display: none; }
-.pub-title {
-  font-size: 0.9rem;
-  font-style: italic;
-  color: var(--fg);
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-.pub-title a { color: var(--fg); }
-.pub-title a:hover { color: var(--accent); text-decoration: none; }
-.pub-authors {
-  font-size: 0.8rem;
-  color: var(--fg-muted);
-  line-height: 1.5;
-  margin-top: 0.1rem;
-}
-.pub-authors strong { font-weight: 600; color: var(--fg-soft); }
-.pub-meta {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.72rem;
-  color: var(--fg-muted);
-  margin-top: 0.1rem;
-  font-variant-numeric: tabular-nums;
-}
-.pub-note { font-size: 0.82rem; }
-.pub-extra { font-family: 'Inter', system-ui, sans-serif; font-size: 0.72rem; margin-top: 0.15rem; }
-.model-steps {
-  list-style: none;
-  margin: 0.9rem 0 0.9rem 0.2rem;
-  padding: 0;
-  border-left: 1px solid var(--border);
-  max-width: 62ch;
-}
-.model-steps li {
-  position: relative;
-  padding: 0 0 0.7rem 1.1rem;
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: var(--fg-muted);
-}
-.model-steps li:last-child { padding-bottom: 0; }
-.model-steps li::before {
-  content: "";
-  position: absolute;
-  left: -4px;
-  top: 0.45rem;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.model-steps .step {
-  display: block;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--accent);
-  letter-spacing: 0.02em;
-}
-.entry-desc + .entry-desc { margin-top: 0.6rem; }
-.model-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
-  margin-top: 0.65rem;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.78rem;
-  font-weight: 500;
-}
+.site-footer { background: var(--navy); color: var(--on-navy-muted); padding: 32px var(--side); font-size: 16px; }
 
-/* Honors — name and body left, year right */
-.honor {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1.5rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--border);
+@media (max-width: 900px) {
+  .section { display: block; padding-top: 52px; padding-bottom: 52px; }
+  .section > h2 { margin-bottom: 26px; }
+  .cover-in { grid-template-columns: minmax(0, 1fr) 200px; gap: 36px; padding-top: 56px; padding-bottom: 52px; }
+  .photo img { width: 200px; height: 250px; }
 }
-.honor:first-child { padding-top: 0; }
-.honor:last-child { border-bottom: none; padding-bottom: 0; }
-.honor-name { font-size: 0.9rem; color: var(--fg); line-height: 1.45; }
-.honor-org { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.45; margin-top: 0.05rem; }
-.honor-year {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.75rem;
-  color: var(--accent);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Sub-labels inside a section */
-.sub-label {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--fg-muted);
-  margin-bottom: 0.6rem;
-}
-
-/* Section note (e.g. the qualifier under Active Projects) */
-.section-note {
-  font-size: 0.85rem;
-  font-style: italic;
-  color: var(--fg-muted);
-  margin-top: -0.6rem;
-  margin-bottom: 1.4rem;
-}
-
-.site-footer {
-  margin-top: 3rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.72rem;
-  color: var(--fg-muted);
-}
-
-/* ── Phones and narrow windows: the dark panel stacks on top ── */
-@media (max-width: 760px) {
-  .layout { grid-template-columns: minmax(0, 1fr); }
-  .panel { justify-content: flex-start; padding-left: 0; }
-  .ident {
-    width: 100%;
-    position: static;
-    height: auto;
-    overflow: visible;
-    padding: 2rem max(20px, env(safe-area-inset-right, 0px)) 1.5rem max(20px, env(safe-area-inset-left, 0px));
-    display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
-    column-gap: 1.1rem;
-    align-items: center;
-  }
-  .photo { width: 96px; height: 120px; margin-bottom: 0; grid-row: 1; }
-  .ident-text { grid-row: 1; grid-column: 2; }
-  .social { grid-column: 1 / -1; margin-top: 1.25rem; }
-  .ident-nav {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 0.15rem 1rem;
-    margin-top: 1.25rem;
-    padding-top: 1rem;
-  }
-  .ident-nav a { border-left: none; padding: 0.2rem 0; }
-  .ident-nav a.active { border-left: none; }
-  .content { padding: 2.25rem max(20px, env(safe-area-inset-right, 0px)) 2.5rem max(20px, env(safe-area-inset-left, 0px)); }
-  .section { margin-bottom: 2.25rem; padding-bottom: 2.25rem; }
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .cover-in { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding-top: 32px; padding-bottom: 36px; }
+  .photo { order: -1; }
+  .photo img { width: 128px; height: 160px; }
+  .cover-in > * { max-width: 100%; }
+  h1 { font-size: min(9.4vw, 52px); }
+  .cover-rule { margin-bottom: 20px; }
+  .intro { font-size: 20px; margin-top: 18px; }
+  .role { margin-top: 24px; }
+  .ident-nav { gap: 24px; }
+  h2 { font-size: 34px; }
+  .entry-title { font-size: 24px; }
+  .status { display: table; margin: 10px 0 0; }
+  .timeline .entry { display: block; padding-left: 36px; }
+  .timeline .entry > .when { padding: 3px 0 4px; }
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .tab .count { font-size: 56px; }
+  .pub-title { font-size: 20px; }
+  .honor { grid-template-columns: 1fr; gap: 2px; }
+  .honor-year { grid-row: auto; }
 }
 </style>
 </head>
 <body>
-<div class="layout">
-
-  <!-- LEFT: identity on the dark panel -->
-  <aside class="panel">
-    <div class="ident">
-      <div class="photo">
-        <img src="headshot.jpg" alt="Portrait of Solomon J. Lubinga" width="360" height="504">
-      </div>
-
-      <div class="ident-text">
-        <div class="name"><span class="nowrap">Solomon J. Lubinga</span><span class="postnom">, Ph.D.</span></div>
-        <div class="role">
+<header class="cover">
+  <div class="cover-in">
+    <div>
+      <div class="cover-rule"></div>
+      <h1><span class="nowrap">Solomon J. Lubinga</span><span class="postnom">, Ph.D.</span></h1>
+      <p class="intro">I work in health economics and outcomes research: in oncology since joining industry in 2018, and in global health before that.</p>
+      <div class="role">
           <strong>Director, US RWE &amp; Health Outcomes, Oncology</strong>
           GlaxoSmithKline · Philadelphia, PA
         </div>
-      </div>
-
       <div class="social">
         <a href="mailto:lubingasj@gmail.com" title="Email" aria-label="Email">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
@@ -555,8 +232,13 @@ em { font-style: italic; }
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         </a>
       </div>
-
-      <nav class="ident-nav" aria-label="Sections">
+    </div>
+    <div class="photo">
+        <img src="headshot.jpg" alt="Portrait of Solomon J. Lubinga" width="360" height="504">
+      </div>
+  </div>
+</header>
+<nav class="ident-nav" aria-label="Sections">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
@@ -565,14 +247,12 @@ em { font-style: italic; }
         <a href="#honors">Honors &amp; Awards</a>
         <a href="#service">Service</a>
       </nav>
-    </div>
-  </aside>
 
-  <!-- RIGHT: content -->
-  <main class="content">
+<main class="content">
 
-    <section class="section" id="about" aria-label="About">
-      <p class="intro">I work in health economics and outcomes research: in oncology since joining industry in 2018, and in global health before that.</p>
+    <section class="section" id="about">
+      <h2>About</h2>
+      <div class="section-body">
       <div class="bio">
         <p>At GSK I&rsquo;m a Director in US Real-World Evidence &amp; Health Outcomes, Oncology. It&rsquo;s a strategy role: I work out what evidence US payers need to judge a cancer medicine&rsquo;s value, and design the real-world studies and economic models that answer it, which research partners carry out. Before that, I spent nearly four years at Bristol Myers Squibb setting health economics and outcomes research strategy for nivolumab-based treatments in lung cancer and mesothelioma.</p>
         <p>Before industry, I spent six years at the University of Washington&rsquo;s <a href="https://sop.washington.edu/choice/" target="_blank" rel="noopener">CHOICE Institute</a>, first earning my Ph.D. and then as a Senior Fellow. I built economic evaluations in Uganda and Malawi (HIV prevention, maternal health, schizophrenia, medicine supply) and contributed to ICER evidence reports.</p>
@@ -582,37 +262,45 @@ em { font-style: italic; }
       <div class="keywords">
         <span>Health Economics</span><span>Decision Analysis</span><span>Oncology HEOR</span><span>Global Health</span><span>Real-World Evidence</span><span>R</span><span>Discrete Choice</span>
       </div>
+    </div>
     </section>
 
     <section class="section" id="experience">
       <h2>Experience</h2>
-      <div class="entry">
+      <div class="section-body timeline">
+      <div class="entry now">
+        <div class="when is-now">July 2022 – Present</div>
         <div class="entry-title">Director, US RWE &amp; Health Outcomes, Oncology</div>
-        <div class="entry-meta">GlaxoSmithKline (GSK) · July 2022 – Present · Philadelphia, PA</div>
+        <div class="entry-meta">GlaxoSmithKline (GSK) · Philadelphia, PA</div>
         <div class="entry-desc">Evidence strategy for US oncology medicines: defining what payers need to see, and designing the real-world evidence studies and economic models (cost-effectiveness, budget impact) that answer it, carried out with research partners.</div>
       </div>
 
       <div class="entry">
+        <div class="when">November 2018 – July 2022</div>
         <div class="entry-title">Associate Director, WWHEOR – US Market, Oncology</div>
-        <div class="entry-meta">Bristol Myers Squibb (BMS) · November 2018 – July 2022 · Lawrenceville, NJ</div>
+        <div class="entry-meta">Bristol Myers Squibb (BMS) · Lawrenceville, NJ</div>
         <div class="entry-desc">Joined as Senior Manager, US HEOR, and became Associate Director in June 2020. Set health economics and outcomes research strategy for the thoracic oncology portfolio (NSCLC, SCLC, mesothelioma), overseeing cost-effectiveness, budget impact and real-world evidence analyses that supported global HTA submissions and US payer strategy for nivolumab-based regimens, including CheckMate 227 and 9LA.</div>
       </div>
 
       <div class="entry">
+        <div class="when">2017 – 2018</div>
         <div class="entry-title">Senior Fellow</div>
-        <div class="entry-meta">CHOICE Institute, University of Washington · 2017 – 2018 · Seattle, WA</div>
+        <div class="entry-meta">CHOICE Institute, University of Washington · Seattle, WA</div>
         <div class="entry-desc">Post-doctoral research in decision modeling, economic evaluation, and health policy with applications in rare diseases, blood safety, and global health. Collaborated with ICER on cost-effectiveness models for rare disease interventions in the US.</div>
       </div>
 
       <div class="entry">
+        <div class="when">2005 – 2012</div>
         <div class="entry-title">Lecturer, Pharmacy</div>
-        <div class="entry-meta">Mbarara University of Science and Technology · 2005 – 2012 · Mbarara, Uganda</div>
+        <div class="entry-meta">Mbarara University of Science and Technology · Mbarara, Uganda</div>
         <div class="entry-desc">Taught pharmacotherapeutics, clinical pharmacokinetics, clinical trial design, pharmacoepidemiology and pharmacoeconomics. Introduced clinical clerkships into the B.Pharm. curriculum, supervised undergraduate research, and served as acting head of the Department of Pharmacy from 2009 to 2011.</div>
       </div>
+    </div>
     </section>
 
     <section class="section" id="projects">
       <h2>Active Projects</h2>
+      <div class="section-body">
       <p class="section-note">These are projects I take on in my own time, separate from my role at GSK. Most pick up threads from graduate school: datasets and questions I always meant to return to, and that today&rsquo;s computing power and estimation tools finally make practical. Others are a chance to learn methods I wanted to explore in graduate school but never had the time for.</p>
 
       <div class="entry">
@@ -673,10 +361,12 @@ em { font-style: italic; }
         </ol>
         <div class="keywords"><span>Discrete Event Simulation</span><span>Joint Likelihood</span><span>Bayesian Evidence Synthesis</span><span>Cost-Effectiveness</span><span>Venous Leg Ulcers</span><span>R</span></div>
       </div>
+    </div>
     </section>
 
     <section class="section" id="scholarly">
       <h2>Scholarly Work</h2>
+      <div class="section-body">
 
       <div class="tabs" role="tablist" aria-label="Scholarly work">
         <button class="tab" type="button" role="tab" id="tab-publications" aria-controls="publications" aria-selected="true">Publications <span class="count">41</span></button>
@@ -1176,29 +866,36 @@ em { font-style: italic; }
         </div>
         <p class="pub-note">The apps run on shinyapps.io and can take a few seconds to start.</p>
       </div>
+    </div>
     </section>
 
     <section class="section" id="education">
       <h2>Education</h2>
+      <div class="section-body timeline">
       <div class="entry">
+        <div class="when">2012 – 2017</div>
         <div class="entry-title">Ph.D., Pharmaceutical Sciences</div>
-        <div class="entry-meta">University of Washington — CHOICE Institute · 2012 – 2017 · Seattle, WA</div>
+        <div class="entry-meta">University of Washington — CHOICE Institute · Seattle, WA</div>
         <div class="entry-desc">Dissertation: "Demand for medical male circumcision for HIV prevention: the influence of economic and behavioral psychological factors and their policy implications." Advisors: Anirban Basu, Joseph Babigumira, Lou Garrison.</div>
       </div>
 
       <div class="entry">
+        <div class="when">2007 – 2008</div>
         <div class="entry-title">M.Sc., Clinical Pharmacy</div>
-        <div class="entry-meta">University of Strathclyde · 2007 – 2008 · Glasgow, UK</div>
+        <div class="entry-meta">University of Strathclyde · Glasgow, UK</div>
       </div>
 
       <div class="entry">
+        <div class="when">1999 – 2003</div>
         <div class="entry-title">Bachelor of Pharmacy</div>
-        <div class="entry-meta">Makerere University · 1999 – 2003 · Kampala, Uganda</div>
+        <div class="entry-meta">Makerere University · Kampala, Uganda</div>
       </div>
+    </div>
     </section>
 
     <section class="section" id="honors">
       <h2>Honors &amp; Awards</h2>
+      <div class="section-body">
       <div class="honors">
         <div class="honor">
           <div><div class="honor-name">Outstanding Dissertation Award</div><div class="honor-org">University of Washington School of Pharmacy</div></div>
@@ -1241,17 +938,18 @@ em { font-style: italic; }
           <div class="honor-year">2007</div>
         </div>
       </div>
+    </div>
     </section>
 
     <section class="section" id="service">
       <h2>Service</h2>
+      <div class="section-body">
       <div class="sub-label">Peer Review</div>
       <p>Ad hoc reviewer for <em>Journal of the American Pharmacists Association</em>, <em>Applied Health Economics and Health Policy</em>, <em>Drug Safety</em>, <em>BJOG: British Journal of Obstetrics and Gynaecology</em>, <em>BMC Psychiatry</em>, <em>Cost Effectiveness and Resource Allocation</em>, <em>Value in Health</em>, and <em>BMJ Public Health</em>.</p>
+    </div>
     </section>
-
-    <footer class="site-footer">© 2026 Solomon J. Lubinga</footer>
-  </main>
-</div>
+</main>
+<footer class="site-footer">© 2026 Solomon J. Lubinga</footer>
 
 <script>
 (function () {
