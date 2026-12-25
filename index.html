@@ -15,6 +15,57 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@jonsloo">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ProfilePage",
+ "url": "https://lubingas.github.io/",
+ "mainEntity": {
+  "@type": "Person",
+  "name": "Solomon J. Lubinga",
+  "alternateName": [
+   "Solomon James Lubinga",
+   "Lubinga SJ"
+  ],
+  "honorificSuffix": "Ph.D.",
+  "jobTitle": "Director, US RWE & Health Outcomes, Oncology",
+  "worksFor": {
+   "@type": "Organization",
+   "name": "GlaxoSmithKline"
+  },
+  "alumniOf": [
+   {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Washington"
+   },
+   {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Strathclyde"
+   },
+   {
+    "@type": "CollegeOrUniversity",
+    "name": "Makerere University"
+   }
+  ],
+  "url": "https://lubingas.github.io/",
+  "image": "https://lubingas.github.io/headshot.jpg",
+  "knowsAbout": [
+   "Health economics",
+   "Outcomes research",
+   "Decision analysis",
+   "Real-world evidence",
+   "Discrete choice experiments"
+  ],
+  "sameAs": [
+   "https://orcid.org/0000-0003-0539-9156",
+   "https://scholar.google.com/citations?user=FPjSFB0AAAAJ",
+   "https://www.linkedin.com/in/solomon-lubinga-5b1ba325/",
+   "https://github.com/lubingas",
+   "https://twitter.com/jonsloo"
+  ]
+ }
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314263A'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='600' fill='%23eeece6' text-anchor='middle'%3ESL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,8 +124,8 @@ h1 { font: 500 clamp(46px, 7vw, 84px)/1.02 var(--serif); letter-spacing: -0.01em
 .role { margin-top: 32px; color: var(--on-navy-muted); }
 .role strong { display: block; font-weight: 600; color: var(--on-navy); }
 .photo img { display: block; width: 280px; height: 350px; object-fit: cover; object-position: center 22%; }
-.social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.social a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--neutral-rule); color: var(--on-navy); }
+.social { display: flex; gap: clamp(6px, 1.6vw, 10px); margin-top: 24px; }
+.social a { display: flex; align-items: center; justify-content: center; flex: 0 1 44px; height: 44px; border: 1px solid var(--neutral-rule); color: var(--on-navy); }
 .social a:hover { border-color: var(--orange); }
 .social svg { width: 20px; height: 20px; fill: currentColor; }
 .cover :focus-visible { outline-color: var(--orange); }
@@ -199,6 +250,37 @@ h2 { font: 600 38px/1.08 var(--serif); }
   .honor { grid-template-columns: 1fr; gap: 2px; }
   .honor-year { grid-row: auto; }
 }
+
+/* Selected publications, the figure, and project details that open on request */
+h3 { font: 600 27px/1.18 var(--serif); text-wrap: balance; }
+.selected h3 { margin-bottom: 16px; }
+.selected .pub-item:last-child { border-bottom: 1px solid var(--rule); }
+.fig { margin: 56px 0; background: var(--tint); border-top: 6px solid var(--blue); padding: 28px 32px 26px; }
+.fig-sub { margin-top: 8px; color: var(--soft); }
+.bars { margin: 24px 0 20px; display: grid; gap: 10px; }
+.bar-row { display: grid; column-gap: 16px; align-items: center; }
+.bar { display: block; height: 30px; background: var(--blue); }
+.bar-row { grid-template-columns: 76px minmax(0, 1fr) 48px; }
+.bar-num { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.fig figcaption { font-size: 16px; line-height: 1.45; color: var(--soft); max-width: 72ch; }
+.fig a { color: var(--ink); }
+.all-work { margin-bottom: 24px; }
+.entry-name { margin-top: 8px; font-weight: 600; line-height: 1.35; }
+.more { margin-top: 10px; }
+.more summary { display: inline-block; cursor: pointer; padding: 10px 0; font-weight: 600; color: var(--blue); list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before { content: "+"; display: inline-block; width: 20px; }
+.more[open] summary::before { content: "\2212"; }
+.more summary:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.more .when-open, .more[open] .when-shut { display: none; }
+.more[open] .when-open { display: inline; }
+.more .entry-desc:first-of-type { margin-top: 4px; }
+.cv-link { display: inline-block; margin-top: 18px; padding: 8px 0; color: var(--on-navy); font-weight: 600; text-decoration-color: var(--orange); }
+@media (max-width: 640px) {
+  h3 { font-size: 24px; }
+  .fig { margin: 44px 0; padding: 22px 18px; }
+  .bar-row { grid-template-columns: 66px minmax(0, 1fr) 40px; column-gap: 10px; }
+}
 </style>
 </head>
 <body>
@@ -223,7 +305,10 @@ h2 { font: 600 38px/1.08 var(--serif); }
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
         </a>
         <a href="https://www.ncbi.nlm.nih.gov/pubmed/?term=Lubinga+SJ%5BAuthor%5D" target="_blank" rel="noopener" title="PubMed" aria-label="PubMed">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2H2v20h20v-9h-2v7H4V4h7V2z"/><path d="M16 2v2h2.586l-7.293 7.293 1.414 1.414L20 5.414V8h2V2h-6z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.23 7.982l.006-1.005C7.846 1.417 5.096 0 5.096 0l.048 2.291C3.73 1.056 2.6 1.444 2.6 1.444l.118 15.307s4.218-1.796 5.428 5.505C10.238 13.535 21.401 24 21.401 24V9S10.52-.18 8.231 7.982zm9.79 9.941l-1.046-5.232-1.904 4.507h-.96l-1.72-4.301-1.046 5.04H9.321l2.093-9.39h.802l2.491 5.543 2.508-5.557h.869l2.075 9.39h-2.138z"/></svg>
+        </a>
+        <a href="https://orcid.org/0000-0003-0539-9156" target="_blank" rel="noopener" title="ORCID" aria-label="ORCID">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>
         </a>
         <a href="https://github.com/lubingas" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -232,6 +317,7 @@ h2 { font: 600 38px/1.08 var(--serif); }
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         </a>
       </div>
+      <a class="cv-link" href="Solomon_Lubinga_CV.pdf">Download my CV (PDF)</a>
     </div>
     <div class="photo">
         <img src="headshot.jpg" alt="Portrait of Solomon J. Lubinga" width="360" height="504">
@@ -304,14 +390,19 @@ h2 { font: 600 38px/1.08 var(--serif); }
       <p class="section-note">These are projects I take on in my own time, separate from my role at GSK. Most pick up threads from graduate school: datasets and questions I always meant to return to, and that today&rsquo;s computing power and estimation tools finally make practical. Others are a chance to learn methods I wanted to explore in graduate school but never had the time for.</p>
 
       <div class="entry">
-        <div class="entry-title">Demand for Medical Male Circumcision: From Preference Theory to Policy Value<span class="status">In progress</span></div>
+        <div class="entry-title">Which policies would raise circumcision uptake, and are they worth their cost?<span class="status">In progress</span></div>
+        <div class="entry-name">Demand for Medical Male Circumcision: From Preference Theory to Policy Value</div>
         <div class="entry-meta">Extends my doctoral dissertation research &middot; Fishing communities, Mukono district, Uganda</div>
+        <div class="entry-desc">I return to the discrete choice experiment from my dissertation, with 406 men in Ugandan fishing communities. One paper uses economic theory to decide which preferences should be linked in the model. The other values five ways to raise uptake and sets them against their costs.</div>
+        <details class="more">
+        <summary><span class="when-shut">More about this project</span><span class="when-open">Show less</span></summary>
         <div class="entry-desc">This project returns to the discrete choice experiment I fielded for my doctoral dissertation (406 men, 4,872 choice tasks, 13 attributes), first presented at ISPOR 2018. At the time, a single mixed logit took days to estimate, which put a systematic comparison of specifications out of reach; today&rsquo;s hardware and estimation libraries make it practical. The project does two things.</div>
         <ol class="model-steps" aria-label="The two parts of the project">
           <li><span class="step">1 &middot; Theory-based correlation structure</span>I complete the two-period microeconomic model of the decision to circumcise that I began in the dissertation, and use it to decide which preference correlations to model rather than leaving that choice to the data. Theory-driven, data-driven and fully correlated mixed logit models are compared with conditional logit and latent class models on what each implies for demand- and supply-side policy. <em>Paper in preparation.</em></li>
           <li><span class="step">2 &middot; From choice experiment to policy evaluation</span>Choice experiments in health mostly stop at willingness to pay for attributes, which says little about whether a policy is worth its cost. The pullback of PEPFAR funding makes that question urgent: with less money for HIV prevention, circumcision has to be judged against what else the same dollars could buy. Here, five ways to raise uptake (outreach, device circumcision, cash incentives and their combinations) are valued by their compensating variation, with the choice model calibrated to the observed share of uncircumcised men, and set against the cost of the services and the HIV treatment costs they avert. Every policy has a large net benefit, and mixed logit models show that the value goes mainly to a minority of men. <em>Working paper, November 2026, with Babigumira JB, Graham SM, Mukose AD, Garrison LP Jr and Basu A.</em></li>
         </ol>
         <div class="entry-desc">A later paper will extend the framework with behavioral factors, using integrated choice and latent variable models.</div>
+        </details>
         <div class="keywords"><span>Discrete Choice</span><span>Mixed Logit</span><span>Microeconomic Theory</span><span>Benefit-Cost Analysis</span><span>HIV Prevention</span><span>Uganda</span></div>
         <div class="model-links">
           <a href="https://github.com/lubingas/MMC-CBA/blob/main/www/working_paper.pdf" target="_blank" rel="noopener">Working paper</a>
@@ -321,28 +412,43 @@ h2 { font: 600 38px/1.08 var(--serif); }
       </div>
 
       <div class="entry">
-        <div class="entry-title">Using a Contingent Valuation Survey to Estimate Demand for Medical Male Circumcision<span class="status">In progress</span></div>
+        <div class="entry-title">What would people pay, or need to be paid, for circumcision?<span class="status">In progress</span></div>
+        <div class="entry-name">Using a Contingent Valuation Survey to Estimate Demand for Medical Male Circumcision</div>
         <div class="entry-meta">Revisits a 2013 household survey &middot; Island fishing communities, Kalangala district, Uganda</div>
+        <div class="entry-desc">I return to a 2013 survey of 1,209 adults on the Lake Victoria islands of Kalangala. One demand curve covers both fees and payments, for men and for women valuing their partners&rsquo; circumcision. The aim is the money measure of benefit that a benefit-cost analysis needs.</div>
+        <details class="more">
+        <summary><span class="when-shut">More about this project</span><span class="when-open">Show less</span></summary>
         <div class="entry-desc">This project returns to a contingent valuation survey of 1,209 adults on the Lake Victoria islands of Kalangala, carried out in 2013. Each respondent answered one of three versions of the valuation question: what they would pay for circumcision, what they would pay after a rise in their earnings, or what they would need to be paid to accept it. Those who would pay nothing were also asked how much they would need to be paid. The earlier analysis, from 2014 to 2017, was never completed. I now set out a formal two-period model of the decision to circumcise. The model defines the statistical specification and makes predictions that the data can test, such as how earnings should shift what people would pay. I complete the partly developed estimation code and estimate demand functions for men, and for women valuing their partners&rsquo; circumcision, over positive and negative prices. That way, one curve covers both fees and payments to be circumcised. With donor funding for circumcision falling, the aim is the money measure of benefit that a benefit-cost analysis of fees, subsidies or incentives needs.</div>
+        </details>
         <div class="keywords"><span>Contingent Valuation</span><span>Demand Estimation</span><span>Microeconomic Theory</span><span>Willingness to Accept</span><span>HIV Prevention</span><span>Uganda</span></div>
       </div>
 
       <div class="entry">
-        <div class="entry-title">VOI Explorer: The Value of Longer Follow-Up in Survival Extrapolation<span class="status">In progress</span></div>
+        <div class="entry-title">How much is longer trial follow-up worth when survival is extrapolated?<span class="status">In progress</span></div>
+        <div class="entry-name">VOI Explorer: The Value of Longer Follow-Up in Survival Extrapolation</div>
         <div class="entry-meta">R/Shiny application &middot; Abstract in preparation for SMDM 2027</div>
+        <div class="entry-desc">Survival curves extrapolated from immature trial data can disagree widely about the long term. The VOI Explorer puts a value on the uncertainty that longer follow-up removes, in life-months per patient and in dollars. The planned case study is CheckMate 067 in advanced melanoma.</div>
+        <details class="more">
+        <summary><span class="when-shut">More about this project</span><span class="when-open">Show less</span></summary>
         <div class="entry-desc">Health technology assessments often rely on survival curves extrapolated from immature trial data, and plausible models can disagree widely about the long term. The VOI Explorer treats that uncertainty as a value-of-information problem. It estimates the expected value of perfect information (EVPI) at successive data cuts, so the decision uncertainty that longer follow-up removes can be expressed in life-months per patient and in population dollar terms. The engine averages across parametric and mixture-cure model families, uses a recentred bootstrap to separate parameter uncertainty from model bias, projects how EVPI falls as the remaining events accrue, and identifies the part of the uncertainty that further follow-up of the same trial cannot resolve. A cross-trial mode adds a correction for differences between trials. The planned case study uses the published data cuts of CheckMate 067 in advanced melanoma, so projections made from early cuts can be checked against later ones.</div>
+        </details>
         <div class="keywords"><span>Value of Information</span><span>Survival Extrapolation</span><span>Model Averaging</span><span>HTA Methods</span><span>R/Shiny</span></div>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Obesity and Employment Duration: Revisiting a Hazards Analysis<span class="status">In progress</span></div>
+        <div class="entry-title">Do obese workers leave employment sooner?<span class="status">In progress</span></div>
+        <div class="entry-name">Obesity and Employment Duration: Revisiting a Hazards Analysis</div>
         <div class="entry-meta">Extends a 2016 graduate course project (CSSS 544, University of Washington) &middot; MEPS and NLSY79</div>
+        <div class="entry-desc">In my 2016 course project they had a 20% higher hazard of leaving (95% CI 6% to 37%), but reverse causation could not be ruled out. I have rebuilt that analysis in open R code. Next, I extend it to more years of data, with BMI measured before follow-up.</div>
+        <details class="more">
+        <summary><span class="when-shut">More about this project</span><span class="when-open">Show less</span></summary>
         <div class="entry-desc">In 2016 I used one panel of the Medical Expenditure Panel Survey (2009&ndash;2010) to ask whether obese workers leave employment sooner. With a log-normal proportional hazards model, obese workers had a 20% higher hazard of leaving employment (95% CI 6% to 37%), and adding a frailty term showed no unobserved heterogeneity. Looking back, the design has clear limits: BMI was measured partway through follow-up, so reverse causation cannot be ruled out; exit dates were reconstructed; and every way of leaving a job was treated alike.</div>
         <ol class="model-steps" aria-label="How the project has developed">
           <li><span class="step">2016 &middot; Course project</span>Kaplan&ndash;Meier, Cox and parametric hazards models with left truncation, fitted in R. The frailty model was fitted in mle, a likelihood programming language written by the course instructor.</li>
           <li><span class="step">2026 &middot; R</span>The R code is fixed and streamlined, and the frailty model is rebuilt in R, with the integral evaluated by Gauss&ndash;Hermite quadrature, so anyone can rerun it with open tools. It reproduces the original fit, and the code, data and a revised poster are public.</li>
           <li><span class="step">Next &middot; Extension</span>Nine MEPS panels (2009&ndash;2018) and the NLSY79 (1982&ndash;2021), with BMI measured before follow-up and exits split by reason: layoffs, firings, quits for ill health and moves to another job, with business closures as a negative control.</li>
         </ol>
+        </details>
         <div class="keywords"><span>Survival Analysis</span><span>Frailty Models</span><span>Gauss&ndash;Hermite Quadrature</span><span>Obesity</span><span>Labor Markets</span><span>MEPS</span><span>NLSY79</span></div>
         <div class="model-links">
           <a href="https://github.com/lubingas/obesity-employment-2016/blob/main/prj_poster.pdf" target="_blank" rel="noopener">Poster (revised 2026)</a>
@@ -350,8 +456,12 @@ h2 { font: 600 38px/1.08 var(--serif); }
         </div>
       </div>
       <div class="entry">
-        <div class="entry-title">EvraSim: Early versus Deferred Ablation for Venous Leg Ulcers, as a Discrete Event Simulation<span class="status">In progress</span></div>
+        <div class="entry-title">Is early ablation for venous leg ulcers worth it over a patient&rsquo;s lifetime?<span class="status">In progress</span></div>
+        <div class="entry-name">EvraSim: Early versus Deferred Ablation for Venous Leg Ulcers, as a Discrete Event Simulation</div>
         <div class="entry-meta">Grew out of a 2017 proprietary model &middot; Built from published data only; independent of the EVRA trial team</div>
+        <div class="entry-desc">The EVRA trial showed that ablating superficial venous reflux early, rather than once the ulcer has healed, speeds healing and reduces recurrence. EvraSim is a discrete event simulation that follows each patient through healing and recurrence for the rest of their life. It uses published data only, and the code will be made public with the preprint.</div>
+        <details class="more">
+        <summary><span class="when-shut">More about this project</span><span class="when-open">Show less</span></summary>
         <div class="entry-desc">Venous leg ulcers are slow to heal and often come back. The EVRA trial showed that ablating superficial venous reflux early, rather than once the ulcer has healed, speeds healing and reduces recurrence, and a US Markov model has since found early ablation cost-saving over three years. This project asks the same question with a discrete event simulation, which follows each patient through healing, ablation and repeated recurrences for the rest of their life. I chose a simulation because the stages that follow need what a cohort model handles poorly: differences between patients, and limited clinic capacity, where patients compete for the same assessment and ablation slots. It is also my way back into individual patient simulation, by way of the model where I first learned it.</div>
         <ol class="model-steps" aria-label="How the project has developed">
           <li><span class="step">2017 &middot; The original model</span>I built a discrete event simulation of venous leg ulcer care in R for a proprietary analysis. It was later ported to Excel as a Markov model. Both remain proprietary.</li>
@@ -359,6 +469,7 @@ h2 { font: 600 38px/1.08 var(--serif); }
           <li><span class="step">2026 &middot; EvraSim, the current model</span>A new model of a published question, built only from public sources. Healing, ablation and recurrence are fitted jointly by maximum likelihood to patient data rebuilt from EVRA&rsquo;s published curves, with a shared frailty for repeat recurrences. EVRA followed patients for up to five years, so long-term recurrence is anchored by seven published long-term studies in a Bayesian evidence synthesis (random-walk Metropolis&ndash;Hastings, with a bias term for each source). Costs are 2026 Medicare payments and utilities are US EQ-5D values, with one-way and probabilistic sensitivity analyses. Like VenaSim, it is written twice, stage by stage with nested loops and recursion and as an event-driven state machine, and the two versions give every patient the same path. The code will be made public with the preprint.</li>
           <li><span class="step">Next &middot; Patients, capacity and the value of research</span>Later stages add differences between patients, limited clinic capacity for assessment and ablation, and the value of further research on long-term recurrence.</li>
         </ol>
+        </details>
         <div class="keywords"><span>Discrete Event Simulation</span><span>Joint Likelihood</span><span>Bayesian Evidence Synthesis</span><span>Cost-Effectiveness</span><span>Venous Leg Ulcers</span><span>R</span></div>
       </div>
     </div>
@@ -368,10 +479,55 @@ h2 { font: 600 38px/1.08 var(--serif); }
       <h2>Scholarly Work</h2>
       <div class="section-body">
 
+      <div class="selected">
+        <h3>Selected publications</h3>
+        <div class="pub-item">
+          <div class="pub-title"><a href="https://doi.org/10.1080/13696998.2024.2403278" target="_blank" rel="noopener">Budget impact of dostarlimab plus carboplatin-paclitaxel for primary advanced or recurrent endometrial cancer from a third-party US payer perspective</a></div>
+          <div class="pub-authors"><strong>Lubinga SJ</strong>, Walder L, Burton M, Shen Q.</div>
+          <div class="pub-meta">Journal of Medical Economics · 2024</div>
+        </div>
+        <div class="pub-item">
+          <div class="pub-title"><a href="https://doi.org/10.1016/j.ygyno.2024.10.021" target="_blank" rel="noopener">Cost-effectiveness of dostarlimab plus carboplatin-paclitaxel for primary advanced or recurrent endometrial cancer from a US payer perspective</a></div>
+          <div class="pub-authors">Coleman RL, <strong>Lubinga SJ</strong>, Shen Q, Walder L, Burton M, Mathews C.</div>
+          <div class="pub-meta">Gynecologic Oncology · 2025</div>
+        </div>
+        <div class="pub-item">
+          <div class="pub-title"><a href="https://doi.org/10.1016/j.cllc.2020.07.009" target="_blank" rel="noopener">Real-World Effectiveness of Nivolumab Monotherapy After Prior Systemic Therapy in Advanced Non-Small-Cell Lung Cancer in the United States</a></div>
+          <div class="pub-authors">Stenehjem DD, <strong>Lubinga SJ</strong>, Gupte-Singh K, Zhang Y, Le TK, Penrod JR, Smith CB.</div>
+          <div class="pub-meta">Clinical Lung Cancer · 2021</div>
+        </div>
+        <div class="pub-item">
+          <div class="pub-title"><a href="https://doi.org/10.1016/j.jval.2018.09.2841" target="_blank" rel="noopener">Cost Utility of Voretigene Neparvovec for Biallelic RPE65-Mediated Inherited Retinal Disease</a></div>
+          <div class="pub-authors">Zimmermann M, <strong>Lubinga SJ</strong>, Banken R, Rind D, Cramer G, Synnott PG, Chapman RH, Khan S, Carlson J.</div>
+          <div class="pub-meta">Value in Health · 2019</div>
+        </div>
+        <div class="pub-item">
+          <div class="pub-title"><a href="https://doi.org/10.1371/journal.pone.0142550" target="_blank" rel="noopener">Potential Cost-Effectiveness of Prenatal Distribution of Misoprostol for Prevention of Postpartum Hemorrhage in Uganda</a></div>
+          <div class="pub-authors"><strong>Lubinga SJ</strong>, Atukunda EC, Wasswa-Ssalongo G, Babigumira JB.</div>
+          <div class="pub-meta">PLOS ONE · 2015</div>
+          <div class="pub-extra"><a href="https://theejonslo.shinyapps.io/pph-misoprostol/" target="_blank" rel="noopener">Interactive model &#8599;</a></div>
+        </div>
+      </div>
+
+      <!-- Base case of PPH-Model (github.com/lubingas/PPH-Model, commit 50fe216), RunModel()$Incidence$deltaOutcome x 1,000 -->
+      <figure class="fig">
+        <h3>Handing out misoprostol in pregnancy prevents the most hemorrhages among the poorest women</h3>
+        <p class="fig-sub">Model estimates for Uganda: postpartum hemorrhages prevented per 1,000 births, by household wealth</p>
+        <div class="bars">
+          <div class="bar-row"><span class="bar-name">Poorest</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-num">29.2</span></div>
+          <div class="bar-row"><span class="bar-name">Second</span><span class="bar-track"><span class="bar" style="width:90.4%"></span></span><span class="bar-num">26.4</span></div>
+          <div class="bar-row"><span class="bar-name">Middle</span><span class="bar-track"><span class="bar" style="width:80.5%"></span></span><span class="bar-num">23.5</span></div>
+          <div class="bar-row"><span class="bar-name">Fourth</span><span class="bar-track"><span class="bar" style="width:71.2%"></span></span><span class="bar-num">20.8</span></div>
+          <div class="bar-row"><span class="bar-name">Richest</span><span class="bar-track"><span class="bar" style="width:19.5%"></span></span><span class="bar-num">5.7</span></div>
+        </div>
+        <figcaption>Wealthier women more often give birth in a health facility, where oxytocin to prevent hemorrhage is more often available. Base case of the open model behind my 2015 <a href="https://doi.org/10.1371/journal.pone.0142550" target="_blank" rel="noopener"><em>PLOS ONE</em> paper</a>. <a href="https://theejonslo.shinyapps.io/pph-misoprostol/" target="_blank" rel="noopener">Change the inputs in the app &#8599;</a></figcaption>
+      </figure>
+
+      <h3 class="all-work">All scholarly work</h3>
       <div class="tabs" role="tablist" aria-label="Scholarly work">
         <button class="tab" type="button" role="tab" id="tab-publications" aria-controls="publications" aria-selected="true">Publications <span class="count">41</span></button>
         <button class="tab" type="button" role="tab" id="tab-presentations" aria-controls="presentations" aria-selected="false" tabindex="-1">Presentations <span class="count">6</span></button>
-        <button class="tab" type="button" role="tab" id="tab-posters" aria-controls="posters" aria-selected="false" tabindex="-1">Posters <span class="count">35</span></button>
+        <button class="tab" type="button" role="tab" id="tab-posters" aria-controls="posters" aria-selected="false" tabindex="-1">Posters <span class="count">38</span></button>
         <button class="tab" type="button" role="tab" id="tab-models" aria-controls="models" aria-selected="false" tabindex="-1">Interactive Models <span class="count">3</span></button>
       </div>
 
@@ -637,6 +793,21 @@ h2 { font: 600 38px/1.08 var(--serif); }
       </div>
 
       <div class="tab-panel" role="tabpanel" id="posters" aria-labelledby="tab-posters" hidden>
+        <div class="pub-item">
+          <div class="pub-title"><a href="https://doi.org/10.1016/j.annonc.2026.08.1580" target="_blank" rel="noopener">Real-world outcomes of dostarlimab plus chemotherapy in US patients with MMRp/MSS primary advanced or recurrent endometrial cancer: subgroup analyses by histology and age</a></div>
+          <div class="pub-authors">Farley J, <strong>Lubinga SJ</strong>, Shen Q, Hurteau J, Zajac M, Peter R, Hunger M, Paranilam J, Randall LM.</div>
+          <div class="pub-meta">ESMO 2026 · Annals of Oncology 2026;37(Suppl 3):S913–S914, abstract 1286P</div>
+        </div>
+        <div class="pub-item">
+          <div class="pub-title"><a href="https://doi.org/10.1016/j.annonc.2026.08.1581" target="_blank" rel="noopener">Real-world outcomes of dostarlimab plus chemotherapy in US patients with stage III primary advanced endometrial cancer</a></div>
+          <div class="pub-authors">Randall LM, <strong>Lubinga SJ</strong>, Shen Q, Hurteau J, Zajac M, Peter R, Hunger M, Paranilam J, Farley J.</div>
+          <div class="pub-meta">ESMO 2026 · Annals of Oncology 2026;37(Suppl 3):S914, abstract 1287P</div>
+        </div>
+        <div class="pub-item">
+          <div class="pub-title"><a href="https://doi.org/10.1016/j.annonc.2026.08.3810" target="_blank" rel="noopener">Productivity loss, disability, and indirect costs associated with locally advanced rectal cancer in the US</a></div>
+          <div class="pub-authors">Bekaii-Saab T, Solem C, <strong>Lubinga SJ</strong>, Lee KM, Kamat S, Chirikov VV.</div>
+          <div class="pub-meta">ESMO 2026 · Annals of Oncology 2026;37(Suppl 3):S1878–S1879, abstract 3558eP</div>
+        </div>
         <div class="pub-item">
           <div class="pub-title"><a href="https://doi.org/10.1016/j.ijgc.2026.105039" target="_blank" rel="noopener">Real-world outcomes of dostarlimab plus chemotherapy in primary advanced or recurrent endometrial cancer by mismatch repair status from the Flatiron database</a></div>
           <div class="pub-authors">Randall LM, <strong>Lubinga SJ</strong>, Shen Q, Hurteau J, Zajac M, Peter R, Hunger M, Paranilam J, Farley J.</div>
